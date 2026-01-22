@@ -1,0 +1,73 @@
+module access-list {
+
+  namespace "http://example.com/access-list";
+  prefix access-list;
+
+  import ietf-inet-types {
+    prefix inet;
+  }
+  import tailf-common {
+    prefix tailf;
+  }
+  import tailf-ncs {
+    prefix ncs;
+  }
+
+  description
+    "Bla bla...";
+
+  revision 2016-01-01 {
+    description
+      "Initial revision.";
+  }
+
+  list access-list {
+    description "This is an RFS skeleton service";
+
+    key name;
+    leaf name {
+      tailf:info "Unique service id";
+      tailf:cli-allow-range;
+      type string;
+    }
+
+    uses ncs:service-data;
+    ncs:servicepoint access-list-servicepoint;
+
+    // may replace this with other ways of refering to the devices.
+    leaf device {
+      type leafref {
+        path "/ncs:devices/ncs:device/ncs:name";
+      }
+    }
+
+    // replace with your own stuff here
+      list entries {
+        key "sequence";
+	max-elements 2;
+        leaf sequence {
+          type uint32;
+        }
+        leaf action {
+          type enumeration {
+            enum permit;
+            enum deny;
+          }
+        }
+        leaf protocol {
+          type enumeration {
+            enum ip;
+            enum tcp;
+            enum udp;
+            enum icmp;
+          }
+        }
+        leaf source {
+          type string;
+        }
+        leaf destination {
+          type string;
+        }
+      }
+  }
+}
